@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bassant Ayman portfolio</title>
+<meta name="claude:search" content="Bassant Ayman's design portfolio website covering UI/UX case studies, social media campaigns and branding. It opens on a sky-blue cover with a swinging lanyard ID card you can drag and giant cream PORTFOLIO lettering, then shows each project in its own colour band with a slide viewer. It ends with a retro Thank You card and contact links. Similar to a Behance portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..700,0..100,0..1&family=Yellowtail&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#86acd3;--blue-d:#5f8ab8;--cream:#f6e7a4;--teal:#2c8db2;--ink:#14202c;--paper:#f4edd6;--peach:#f3bd72;--brown:#3a2717;--serif:Fraunces,Georgia,serif;--script:Yellowtail,"Brush Script MT",cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--ink);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(5vw,16px);background:rgba(134,172,211,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.logo{font:32px/1 var(--script);color:#fff;text-decoration:none;text-shadow:0 2px 0 var(--blue-d);white-space:nowrap}
+nav ul{display:flex;flex-wrap:wrap;gap:2px;list-style:none;margin:0;padding:0}
+nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;text-decoration:none;font-weight:700}
+nav ul a:hover,nav ul a:focus-visible{background:rgba(255,255,255,.6);outline:none}
+@media(max-width:860px){nav ul a{padding:0 10px;font-size:15px}}
+@media(max-width:720px){nav{flex-wrap:wrap;justify-content:center;gap:0;padding-block:4px}nav ul{flex-wrap:nowrap;justify-content:center}nav ul a{padding:0 8px;min-height:40px;font-size:14px}.logo{font-size:24px}}
+
+/* cover */
+.cover{position:relative;height:clamp(540px,calc(100svh - 60px),900px);overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 26%,#aac8e8,var(--blue) 62%,#7098c2);touch-action:pan-y}
+.words{position:absolute;inset-inline:0;bottom:max(13%,calc(4vw + 44px));text-align:center;z-index:1;pointer-events:none}
+.big{margin:0;font-family:var(--serif);font-weight:900;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;font-size:clamp(60px,16vw,250px);line-height:.82;letter-spacing:-.025em;color:var(--cream);text-shadow:0 6px 0 rgba(70,105,145,.25)}
+.sig{display:block;margin-top:-.1em;font:clamp(50px,10.5vw,160px)/1 var(--script);color:var(--cream);transform:rotate(-4deg)}
+.roles{position:absolute;left:0;right:0;bottom:22px;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 16px;margin:0;list-style:none}
+.roles li{padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.75);font-weight:700;font-size:14px}
+.roles li:first-child{background:var(--ink);color:var(--cream)}
+
+.lan{position:absolute;top:-6px;left:50%;z-index:3;width:0;display:flex;flex-direction:column;align-items:center;transform-origin:0 0}
+.lan>*{flex:none}
+.strap{position:relative;width:clamp(40px,5vw,60px);height:clamp(190px,33svh,300px);border-radius:0 0 6px 6px;background:repeating-linear-gradient(45deg,transparent 0 11px,rgba(255,255,255,.92) 11px 13px),repeating-linear-gradient(-45deg,transparent 0 11px,rgba(255,255,255,.92) 11px 13px),linear-gradient(90deg,#3a86ad,#62b3d8 45%,#3a86ad);box-shadow:6px 10px 18px rgba(30,55,90,.25)}
+.strap::after{content:"";position:absolute;left:12%;right:12%;bottom:-10px;height:16px;border-radius:0 0 8px 8px;background:linear-gradient(#2b6f93,#3a86ad)}
+.clasp{width:30px;height:20px;margin-top:8px;border-radius:5px;background:linear-gradient(90deg,#8d97a3,#f2f5f8 45%,#9aa4b0)}
+.ring{width:34px;height:34px;margin-top:-4px;border-radius:50%;border:5px solid #c5ccd5;border-top-color:#f3f6f9;border-left-color:#e1e6ec}
+.hook{width:12px;height:30px;margin-top:-6px;border-radius:6px;background:linear-gradient(90deg,#8d97a3,#fafcfe 50%,#8d97a3)}
+.card{position:relative;width:clamp(180px,24vw,270px);margin-top:-4px;padding:clamp(30px,3.4vw,40px) 14px clamp(16px,2vw,22px);border-radius:12px;text-align:center;background:linear-gradient(160deg,#fff,#eef0ec);box-shadow:0 28px 40px -10px rgba(25,50,85,.45),inset 0 -2px 0 rgba(0,0,0,.05);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.card:active{cursor:grabbing}
+.card::before{content:"";position:absolute;top:12px;left:50%;translate:-50% 0;width:34%;height:9px;border-radius:9px;background:#27323e;box-shadow:inset 0 2px 3px rgba(0,0,0,.6)}
+.face{width:clamp(62px,7vw,84px);aspect-ratio:1;margin:0 auto 10px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:3px solid var(--blue);pointer-events:none}
+.card b{display:block;font:900 clamp(21px,2.8vw,32px)/1 var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;color:var(--teal)}
+.card i{display:block;margin-top:6px;font:clamp(22px,2.8vw,32px)/1 var(--script);color:var(--teal);font-style:normal}
+.card small{display:block;margin-top:10px;padding-top:8px;border-top:1px dashed #b9c6cf;font-size:13px;color:#5a6a76}
+.pull{position:absolute;top:calc(clamp(190px,33svh,300px) + 120px);left:calc(50% + clamp(110px,14vw,160px));z-index:2;font:22px/1 var(--script);color:#fff;rotate:-8deg;pointer-events:none}
+.pull::before{content:"\2190 ";font-family:var(--serif)}
+@media(max-width:560px){.pull{display:none}}
+
+/* marquee */
+.marq{overflow:hidden;background:var(--ink);color:var(--cream);padding:14px 0;border-block:2px solid #22303e}
+.marq div{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marq span{padding-right:28px;font:italic 500 clamp(22px,2.6vw,34px)/1 var(--serif);white-space:nowrap}
+.marq span::after{content:"\2726";margin-left:28px;color:var(--blue)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* about */
+.about{background:var(--paper)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.pola{position:relative;float:right;width:clamp(130px,17vw,200px);margin:0 0 16px 20px;padding:10px 10px 0;background:#fff;box-shadow:0 14px 30px -10px rgba(20,32,44,.45);rotate:4deg}
+.pola::before{content:"";position:absolute;top:-12px;left:50%;translate:-50% 0;rotate:-6deg;width:70px;height:24px;background:rgba(134,172,211,.75)}
+.pola img{aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;width:100%}
+.pola figcaption{padding:6px 0 8px;text-align:center;font:24px/1 var(--script);color:var(--teal)}
+.hi{margin:0;font:800 clamp(36px,5vw,56px)/1.05 var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1}
+.hi em{font:clamp(44px,6vw,70px)/1 var(--script);color:var(--teal)}
+.about p{max-width:58ch;font-size:17px}
+.avail{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:8px 16px;border-radius:99px;background:#fff;border:2px solid var(--ink);font-weight:700}
+.avail::before{content:"";width:10px;height:10px;border-radius:50%;background:#2bb673;box-shadow:0 0 0 4px rgba(43,182,115,.2)}
+.svc{display:grid;gap:12px}
+.svc a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:18px 20px;border-radius:18px;background:#fff;text-decoration:none;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transition:translate .15s,box-shadow .15s}
+.svc a:hover,.svc a:focus-visible{translate:-2px -2px;box-shadow:7px 7px 0 var(--ink);outline:none}
+.svc strong{display:block;font:700 clamp(20px,2vw,24px)/1.15 var(--serif)}
+.svc span{font-size:15px;color:#4f5a63}
+.svc .n{font:900 clamp(30px,3.4vw,42px)/1 var(--serif);color:var(--teal)}
+.svc .ar{font-size:24px}
+
+/* section head (behance-style band) */
+.sh{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;min-height:clamp(170px,22vw,260px);padding:24px max(5vw,16px);overflow:hidden;background:linear-gradient(180deg,#a9c7e6,var(--blue) 70%,#7aa1ca)}
+.sh::before,.sh::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.4)}
+.sh::before{width:260px;height:70px;top:16%;left:6%}
+.sh::after{width:200px;height:54px;bottom:12%;right:8%}
+.sh h2{position:relative;margin:0;text-align:center;font:900 clamp(44px,8vw,110px)/.95 var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;color:var(--cream);text-shadow:0 5px 0 var(--blue-d)}
+.sh h2 em{display:block;font:clamp(30px,4.6vw,60px)/1 var(--script);color:#fff;text-shadow:0 3px 0 var(--blue-d);margin-top:-.1em}
+.sh small{position:relative;font:italic 500 clamp(15px,1.6vw,20px)/1.2 var(--serif)}
+.sh small:last-child{text-align:right}
+@media(max-width:640px){.sh{grid-template-columns:1fr;text-align:center}.sh small{text-align:center!important}}
+
+/* reel */
+.reel{background:#0d151e;color:#fff}
+.screen{position:relative;max-width:1100px;margin:auto;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#2a4a6e,#0f1c2b 60%);display:grid;place-items:center;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.screen::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 4px)}
+.screen b{display:block;font:900 clamp(60px,14vw,180px)/.9 var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;color:var(--cream)}
+.screen i{display:block;font:clamp(26px,4vw,48px)/1 var(--script);color:var(--blue);font-style:normal;margin-top:4px}
+.screen p{margin:14px 0 0;color:#b8c7d6}
+.play{display:grid;place-items:center;width:clamp(64px,9vw,96px);height:clamp(64px,9vw,96px);margin:0 auto 14px;border-radius:50%;background:var(--cream)}
+.play::after{content:"";margin-left:6px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent var(--ink)}
+
+.rl{--pa:var(--cream);--pk:var(--ink);max-width:1000px;margin:auto;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.phone{width:clamp(240px,30vw,340px);aspect-ratio:9/19.5;padding:12px;border-radius:44px;background:linear-gradient(145deg,#2b3846,#0b1118);box-shadow:0 0 0 2px #3a4a5c,0 40px 80px rgba(0,0,0,.55),0 0 120px rgba(134,172,211,.25);rotate:-3deg}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:34px;background:#f4ede0;display:block}
+.rt b{display:block;font:900 clamp(64px,11vw,150px)/.9 var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;color:var(--cream)}
+.rt i{display:block;font:clamp(34px,5vw,60px)/1 var(--script);color:var(--blue);font-style:normal;margin:4px 0 16px}
+.rt p{margin:0 0 22px;max-width:40ch;color:#c4d2df;font-size:17px}
+@media(max-width:700px){.rl{grid-template-columns:1fr;justify-items:center;text-align:center}.phone{rotate:0deg}}
+
+/* project */
+.proj{background:var(--pb);color:var(--pi)}
+.proj .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,4vw,64px);align-items:center}
+.kind{display:inline-block;padding:5px 12px;border-radius:99px;background:var(--pa);color:var(--pk);font-weight:700;font-size:14px}
+.proj h3{margin:14px 0 6px;font:900 clamp(44px,6.5vw,84px)/.95 var(--serif);font-variation-settings:"SOFT" 50,"WONK" 1;letter-spacing:-.02em}
+.proj .tl{margin:0 0 14px;font:italic 500 clamp(19px,2vw,24px)/1.3 var(--serif)}
+.proj p{margin:0 0 18px;max-width:52ch;opacity:.9}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;padding:0;list-style:none}
+.tags li{padding:4px 11px;border-radius:99px;border:1.5px solid currentColor;font-size:13px;font-weight:500;opacity:.85}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;border:2px solid currentColor;background:transparent;color:inherit;font:700 16px/1 "DM Sans",sans-serif;text-decoration:none;cursor:pointer}
+.btn.on{background:var(--pa);border-color:var(--pa);color:var(--pk)}
+.btn:hover{translate:0 -2px}
+.btn:focus-visible{outline:3px solid var(--pa);outline-offset:3px}
+.shot{position:relative;border:0;padding:0;background:none;cursor:zoom-in;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);transition:transform .3s}
+.shot:hover{transform:translateY(-4px) rotate(-.4deg)}
+.shot:focus-visible{outline:4px solid var(--pa);outline-offset:4px}
+.shot img{width:100%}
+.strip{grid-column:1/-1;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:thin}
+.strip button{flex:none;width:clamp(200px,24vw,290px);scroll-snap-align:start;border:0;padding:0;border-radius:10px;overflow:hidden;background:rgba(0,0,0,.1);cursor:zoom-in;aspect-ratio:16/10}
+.strip button:focus-visible{outline:3px solid var(--pa);outline-offset:2px}
+.strip img{width:100%;height:100%;object-fit:cover;object-position:top}
+.sl{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.sl b{font:italic 600 18px/1.2 var(--serif)}
+.sl div{display:flex;gap:8px}
+.sl button{width:44px;height:44px;border-radius:50%;border:2px solid currentColor;background:transparent;color:inherit;font-size:20px;cursor:pointer}
+.sl button:focus-visible{outline:3px solid var(--pa)}
+@media(max-width:820px){.proj .wrap{grid-template-columns:1fr}.proj .shot{order:-1}}
+
+/* social */
+.camp{background:var(--pb);color:var(--pi)}
+.camp .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.camp.flip .shot{order:2}
+.camp h3{margin:12px 0 4px;font:900 clamp(46px,7vw,92px)/.95 var(--serif);letter-spacing:-.02em}
+.camp .tl{margin:0 0 16px;font:italic 500 clamp(19px,2vw,24px)/1.3 var(--serif)}
+.camp p{margin:0 0 18px;max-width:54ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 20px}
+.facts div{padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.4)}
+.facts dt{font-size:13px;opacity:.75}
+.facts dd{margin:0;font-weight:700}
+.pal{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pal span{width:40px;height:40px;border-radius:50%;border:2px solid rgba(0,0,0,.15)}
+.pal em{font-style:normal;font-size:14px;opacity:.8}
+@media(max-width:820px){.camp .wrap{grid-template-columns:1fr}.camp.flip .shot{order:0}}
+
+/* thanks */
+.thanks{text-align:center;background-color:var(--paper);background-image:linear-gradient(rgba(58,39,23,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(58,39,23,.09) 1px,transparent 1px);background-size:44px 44px;padding-block:clamp(64px,9vw,130px)}
+.ty{margin:0;line-height:.9}
+.ty b{display:block;font:900 clamp(70px,15vw,210px)/.9 var(--serif);letter-spacing:-.01em;color:var(--peach);-webkit-text-stroke:clamp(2px,.3vw,4px) var(--brown);text-shadow:clamp(4px,.7vw,10px) clamp(4px,.7vw,10px) 0 var(--brown)}
+.ty i{display:block;margin-top:-.32em;font:clamp(60px,12vw,170px)/1 var(--script);font-style:normal;color:#fff;-webkit-text-stroke:clamp(2px,.25vw,3px) var(--brown);text-shadow:clamp(3px,.5vw,7px) clamp(3px,.5vw,7px) 0 var(--brown);transform:rotate(-5deg)}
+.contact{margin:clamp(36px,5vw,60px) auto 0;max-width:760px}
+.contact p{margin:0 0 18px;font:600 clamp(20px,2.2vw,26px)/1.3 var(--serif);color:var(--brown)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:0;margin:0;list-style:none}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:99px;border:2px solid var(--brown);background:#fff;color:var(--brown);font-weight:700;text-decoration:none;box-shadow:4px 4px 0 var(--brown);transition:translate .15s,box-shadow .15s}
+.links a.on{background:var(--brown);color:var(--cream)}
+.links a:hover,.links a:focus-visible{translate:-2px -2px;box-shadow:6px 6px 0 var(--brown);outline:none}
+.copy{margin-top:18px;min-height:44px;padding:0 18px;border:0;background:none;color:var(--brown);font:700 15px "DM Sans",sans-serif;text-decoration:underline;cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--brown);border-radius:8px}
+footer{padding:22px 16px;text-align:center;color:#c9d6e3;font-size:14px}
+
+/* viewer */
+dialog{width:100vw;max-width:100vw;height:100%;max-height:100%;margin:0;padding:0;border:0;background:rgba(8,13,20,.94);color:#fff}
+dialog::backdrop{background:rgba(8,13,20,.9)}
+.vt{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(3vw,12px);background:rgba(8,13,20,.92)}
+.vt b{font:700 clamp(17px,2vw,22px)/1.2 var(--serif)}
+.vt span{opacity:.7;margin-left:10px;font-size:14px}
+.vt div{display:flex;gap:8px}
+.vt button{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:20px;cursor:pointer}
+.vt button:focus-visible{outline:3px solid var(--cream)}
+.vb{padding:12px max(3vw,12px) 40px}
+.vb img{width:100%;max-width:1200px;margin:auto;border-radius:10px}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marq div{animation:none}.svc a,.links a,.shot{transition:none}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top">Bassant Ayman</a>
+  <ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#reel">Reel</a></li>
+    <li><a href="#branding">Branding</a></li>
+    <li><a href="#social">Social</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="cover" id="top">
+  <div class="words">
+    <h1 class="big">PORTFOLIO</h1>
+    <span class="sig">Bassant Ayman</span>
+  </div>
+  <div class="lan" id="lan">
+    <div class="strap"></div>
+    <div class="clasp"></div>
+    <div class="ring"></div>
+    <div class="hook"></div>
+    <div class="card" id="card" role="img" aria-label="ID card: Portfolio, Bassant Ayman, 2026"><img class="face" src="me.jpg" alt="" draggable="false"><b>PORTFOLIO</b><i>Bassant Ayman</i><small>UI/UX &amp; visual designer · 2026</small></div>
+  </div>
+  <span class="pull" aria-hidden="true">pull me</span>
+  <ul class="roles"><li>Available for freelance</li><li>UI/UX design</li><li>Social media</li><li>Branding</li></ul>
+</header>
+
+<div class="marq" aria-hidden="true"><div>
+  <span>UI/UX design</span><span>Social media design</span><span>Branding</span><span>Art direction</span><span>Case studies</span><span>Landing pages</span>
+  <span>UI/UX design</span><span>Social media design</span><span>Branding</span><span>Art direction</span><span>Case studies</span><span>Landing pages</span>
+</div></div>
+
+<section class="about band" id="about">
+  <div class="wrap">
+    <div>
+      <figure class="pola"><img src="me.jpg" alt="Bassant Ayman" loading="lazy"><figcaption>that's me!</figcaption></figure>
+      <h2 class="hi">Hi, I'm <em>Bassant</em>.<br>Designer from Egypt.</h2>
+      <p>I design apps and landing pages that are clear to use, social media campaigns that stop the scroll, and brand looks with real personality. Every project starts with the people it's for, then gets its own colour, type and mood.</p>
+      <span class="avail">Available for freelance work</span>
+    </div>
+    <div class="svc">
+      <a href="#work"><span class="n">4</span><div><strong>UI/UX design</strong><span>App and landing-page case studies</span></div><span class="ar">&rarr;</span></a>
+      <a href="#branding"><span class="n">2</span><div><strong>Branding</strong><span>A luxury perfume and an Asian kitchen</span></div><span class="ar">&rarr;</span></a>
+      <a href="#social"><span class="n">3</span><div><strong>Social media design</strong><span>Campaigns for food and fashion brands</span></div><span class="ar">&rarr;</span></a>
+      <a href="#reel"><span class="n">40s</span><div><strong>Showreel</strong><span>Meet me in motion</span></div><span class="ar">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="reel">
+  <div class="sh"><small>Motion</small><h2>Showreel<em>in motion</em></h2><small>2026</small></div>
+  <div class="reel band">
+    <div class="rl">
+      <div class="phone"><video id="reelv" poster="reel-poster.jpg" controls playsinline preload="none"></video></div>
+      <div class="rt">
+        <b>REEL</b><i>hi, I'm Sant!</i>
+        <p>Forty seconds on who I am and what I do in UI/UX. Turn the sound on.</p>
+        <button class="btn on" id="reelplay" type="button">&#9654;&nbsp; Play the reel</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="sh"><small>Case studies</small><h2>UI/UX<em>design</em></h2><small>2026</small></div>
+  <div id="projects"></div>
+</section>
+
+<section id="branding">
+  <div class="sh"><small>Identity</small><h2>Branding<em>&amp; art direction</em></h2><small>2026</small></div>
+  <div id="brands"></div>
+</section>
+
+<section id="social">
+  <div class="sh"><small>Campaigns</small><h2>Social<em>media design</em></h2><small>2026</small></div>
+  <div id="camps"></div>
+</section>
+
+<section class="thanks" id="contact">
+  <h2 class="ty"><b>THANK</b><i>You</i></h2>
+  <div class="contact">
+    <p>Got a project in mind? Let's make something people remember.</p>
+    <ul class="links">
+      <li><a class="on" href="mailto:basant.ayman.work@gmail.com">basant.ayman.work@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/bassant-ayman-1404bb1b2" target="_blank" rel="noopener">LinkedIn &nearr;</a></li>
+      <li><a href="https://www.behance.net/bassantayman15" target="_blank" rel="noopener">Behance &nearr;</a></li>
+      <li><a href="https://www.pinterest.com/vibessant/" target="_blank" rel="noopener">Pinterest &nearr;</a></li>
+    </ul>
+    <button class="copy" id="copy" type="button">Copy email</button>
+  </div>
+</section>
+
+<footer>© 2026 Bassant Ayman · UI/UX &amp; visual designer</footer>
+
+<dialog id="view" aria-label="Project viewer">
+  <div class="vt"><div><b id="vtit"></b><span id="vcount"></span></div><div><button id="vprev" aria-label="Previous">&larr;</button><button id="vnext" aria-label="Next">&rarr;</button><button id="vclose" aria-label="Close">&times;</button></div></div>
+  <div class="vb"><img id="vimg" alt=""></div>
+</dialog>
+
+<script>
+{
+const range = (n, skip = []) => Array.from({length: n}, (_, i) => i).filter(i => !skip.includes(i));
+const pad = i => String(i).padStart(2, "0");
+
+const projects = [
+  { id:"lamma", name:"Lamma", kind:"Mobile app · Case study", tl:"One room. Every game your friends love.",
+    text:"A multiplayer party games app in Arabic. I interviewed players, benchmarked Jawaker, mapped the app structure and flows, then took it from wireframes to a glowing, playful UI and a full design system.",
+    tags:["UX research","User flows","Wireframes","Game UI","Design system","Arabic UI"],
+    imgs:range(17), c:{pb:"#170f35",pi:"#f4f0ff",pa:"#ffd23f",pk:"#170f35"},
+    url:"https://www.behance.net/gallery/259221497/Lamma-Multiplayer-Party-Games-App-UIUX-Case-Study" },
+  { id:"nammo", name:"Nammo", kind:"Mobile app · Arabic", tl:"One small step a day, and something grows.",
+    text:"An Arabic self-development app built around a hand-drawn plant that grows with you. Habits are kept tiny on purpose, and the plant never counts the days you miss.",
+    tags:["Product design","Arabic UI","Illustration","Onboarding","Habit tracking"],
+    imgs:range(24), c:{pb:"#f8e6e0",pi:"#4a3426",pa:"#7a9c64",pk:"#ffffff"},
+    url:"https://www.behance.net/gallery/259274559/Nammo-Arabic-Self-Development-App-UIUX" },
+  { id:"bluehour", name:"Blue Hour", kind:"App landing page", tl:"Find your best hour. Build your day around it.",
+    text:"A landing page built to get sign-ups for a focus app. Hero, features, how it works, screenshots, reviews and download, designed for desktop and mobile.",
+    tags:["Landing page","Responsive","Conversion","Visual design"],
+    imgs:range(16,[14]), c:{pb:"#c7dbef",pi:"#33241e",pa:"#33241e",pk:"#fdf6e3"},
+    url:"https://www.behance.net/gallery/259284687/Blue-Hour-App-Landing-Page-(UIUX-Concept)" },
+  { id:"forge", name:"FORGE", kind:"Website · Landing page", tl:"Train hard. Start free.",
+    text:"A gym landing page focused on one job: booking a free session. Includes a women's band, plans, coaches, schedule tabs, reviews, FAQ and a booking form with default, error and success states.",
+    tags:["Landing page","UX flow","Forms & states","Design system","Responsive"],
+    imgs:range(15,[7]), c:{pb:"#0e0d0f",pi:"#f6f2f4",pa:"#f3a6c4",pk:"#0e0d0f"},
+    url:"https://www.behance.net/gallery/259375795/FORGE-Gym-Landing-Page-UIUX-Concept" }
+];
+
+const camps = [
+  { id:"ohno", name:"oh no", kind:"Social media campaign", tl:"Burgers & more. Bigger, better, tastier.",
+    text:"A social media campaign for a modern burger brand with a bold, playful personality: mouthwatering food photography, warm brown and creamy tones, expressive type, and packaging and promo concepts that feel fun and youthful.",
+    facts:[["Project","Social media design"],["Industry","Food & beverage"],["Art direction","Bold, playful, modern"]],
+    pal:["#3b2414","#c9894a","#efe4d4"], palName:"Brown · Caramel · Cream",
+    img:"social-ohno.jpg", c:{pb:"#efe4d4",pi:"#3b2414",pa:"#3b2414",pk:"#efe4d4"} },
+  { id:"lonely", name:"lonely", kind:"Fashion campaign", tl:"Timeless pieces, for every version of you.",
+    text:"A winter fashion campaign built on the harmony between powder blue and chocolate brown. Curated outfits, rich textures and statement accessories tell an editorial story about simplicity and thoughtful details.",
+    facts:[["Role","Creative & art direction"],["Output","Social media design"],["Mood","Minimal, elegant, editorial"]],
+    pal:["#8fb3e3","#3b2216","#e9e0d2"], palName:"Powder blue · Chocolate · Warm beige",
+    img:"social-lonely.jpg", c:{pb:"#a8c4e8",pi:"#2e1a10",pa:"#2e1a10",pk:"#e9e0d2"} },
+  { id:"rivea", name:"RIVÉA", kind:"Fashion brand · Social media", tl:"Wear your mood.",
+    text:"A contemporary women's fashion brand of effortless elegance and timeless essentials. The feed mixes soft editorial photos with clean type posts and offers, for women who love simple details. Less, but better.",
+    facts:[["Project","Social media & brand look"],["Industry","Women's fashion"],["Mood","Soft, confident, timeless"]],
+    pal:["#f3e08c","#1f4448","#6b3e22","#f4efe6"], palName:"Butter yellow · Deep teal · Brown · Ivory",
+    img:"social-rivea.jpg", c:{pb:"#f4efe6",pi:"#1f3a3d",pa:"#1f4448",pk:"#f4efe6"} }
+];
+
+const umami = [
+  { id:"umami", name:"UMAMI", kind:"Asian restaurant · Brand & campaign", tl:"Good food. Good mood.",
+    text:"An advertising campaign for a fictional Asian kitchen. Moody food photography, editorial layouts, a red sun motif and bold serif type give the brand a premium, cinematic feel across posts and posters.",
+    facts:[["Project","Visual identity & ad campaign"],["Role","Art direction & layout"],["Deliverables","Posts, posters, identity use"]],
+    tags:["Logo & monogram","Typography & layout","Food photography direction","Social media posts","Advertising posters"],
+    pal:["#a3201b","#14100e","#e9ddd0"], palName:"Lacquer red · Ink black · Rice paper",
+    img:"social-umami.jpg", c:{pb:"#16110f",pi:"#f1e6d8",pa:"#c22a22",pk:"#f8eee4"} }
+];
+
+const brands = [
+  { id:"elora", name:"ÉLORA", kind:"Luxury perfume · Brand identity", tl:"Beauty is never one-dimensional.",
+    text:"A conceptual niche perfume brand built on contradictions: softness and strength, elegance and rebellion, light and darkness. Expressive type, bold colour contrasts and editorial photography carry it from logo to bottle, packaging, ads and a digital experience.",
+    facts:[["Art direction","Avant-garde editorial"],["Typography","Playfair Display + Montserrat"],["Tagline","The scent of contrast"]],
+    tags:["Brand strategy","Logo & monogram","Colour system","Bottle & packaging","Ad campaign","Social media","Brand applications","Website"],
+    pal:["#680f1a","#284bff","#c6d800","#f5efe6","#1a1a1a"], palName:"Burgundy · Electric blue · Acid lime · Cream · Charcoal",
+    img:"brand-elora.jpg", c:{pb:"#4a0a14",pi:"#f5efe6",pa:"#284bff",pk:"#ffffff"} },
+  ...umami
+];
+
+const vars = c => `--pb:${c.pb};--pi:${c.pi};--pa:${c.pa};--pk:${c.pk}`;
+const src = (p, i) => `${p.id}-${pad(i)}.webp`;
+
+document.getElementById("projects").innerHTML = projects.map((p, k) => `
+  <article class="proj band" style="${vars(p.c)}" id="p-${p.id}">
+    <div class="wrap">
+      <div>
+        <span class="kind">${p.kind}</span>
+        <h3>${p.name}</h3>
+        <p class="tl">${p.tl}</p>
+        <p>${p.text}</p>
+        <ul class="tags">${p.tags.map(t => `<li>${t}</li>`).join("")}</ul>
+        <div class="btns">
+          <button class="btn on" type="button" data-p="${k}" data-i="0">View case study</button>
+          <a class="btn" href="${p.url}" target="_blank" rel="noopener">On Behance &nearr;</a>
+        </div>
+      </div>
+      <button class="shot" type="button" data-p="${k}" data-i="0" aria-label="Open ${p.name} case study"><img src="${src(p, 0)}" alt="${p.name} cover" ${k ? 'loading="lazy"' : ""}></button>
+      <div class="sl"><b>Inside the case study · ${p.imgs.length} slides</b><div><button type="button" data-s="-1" aria-label="Scroll back">&larr;</button><button type="button" data-s="1" aria-label="Scroll forward">&rarr;</button></div></div>
+      <div class="strip">${p.imgs.map((n, j) => `<button type="button" data-p="${k}" data-i="${j}" aria-label="${p.name} slide ${j + 1}"><img src="${src(p, n)}" alt="" loading="lazy"></button>`).join("")}</div>
+    </div>
+  </article>`).join("");
+
+const items = [...camps, ...brands];
+const campHTML = (c, k) => { const g = items.indexOf(c); return `
+  <article class="camp band${k % 2 ? " flip" : ""}" style="${vars(c.c)}" id="s-${c.id}">
+    <div class="wrap">
+      <button class="shot" type="button" data-c="${g}" aria-label="Open ${c.name}"><img src="${c.img}" alt="${c.name} designs" loading="lazy"></button>
+      <div>
+        <span class="kind">${c.kind}</span>
+        <h3>${c.name}</h3>
+        <p class="tl">${c.tl}</p>
+        <p>${c.text}</p>
+        ${c.tags ? `<ul class="tags">${c.tags.map(t => `<li>${t}</li>`).join("")}</ul>` : ""}
+        <dl class="facts">${c.facts.map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join("")}</dl>
+        <div class="pal">${c.pal.map(x => `<span style="background:${x}"></span>`).join("")}<em>${c.palName}</em></div>
+      </div>
+    </div>
+  </article>`; };
+document.getElementById("camps").innerHTML = camps.map(campHTML).join("");
+document.getElementById("brands").innerHTML = brands.map(campHTML).join("");
+
+/* viewer */
+const dlg = document.getElementById("view"), vimg = document.getElementById("vimg"),
+      vtit = document.getElementById("vtit"), vcount = document.getElementById("vcount");
+let list = [], at = 0, title = "";
+const show = () => {
+  vimg.src = list[at];
+  vtit.textContent = title;
+  vcount.textContent = list.length > 1 ? `${at + 1} / ${list.length}` : "";
+  dlg.scrollTop = 0;
+};
+const open = (l, i, t) => {
+  list = l; at = i; title = t; show();
+  if (dlg.showModal && !dlg.open) dlg.showModal();
+};
+const step = d => { if (list.length > 1) { at = (at + d + list.length) % list.length; show(); } };
+document.getElementById("vprev").onclick = () => step(-1);
+document.getElementById("vnext").onclick = () => step(1);
+document.getElementById("vclose").onclick = () => dlg.close();
+dlg.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") step(1);
+  if (e.key === "ArrowLeft") step(-1);
+});
+
+document.body.addEventListener("click", e => {
+  const b = e.target.closest("[data-p],[data-c],[data-s]");
+  if (!b) return;
+  if (b.dataset.s) {
+    const strip = b.closest(".wrap").querySelector(".strip");
+    strip.scrollBy({left: Number(b.dataset.s) * strip.clientWidth * .8, behavior: "smooth"});
+  } else if (b.dataset.p) {
+    const p = projects[b.dataset.p];
+    open(p.imgs.map(n => src(p, n)), Number(b.dataset.i), p.name);
+  } else {
+    const c = items[b.dataset.c];
+    open([c.img], 0, c.name);
+  }
+});
+
+/* reel: stored as small mp4 parts that share one header; join them into one file */
+const rv = document.getElementById("reelv"), rb = document.getElementById("reelplay");
+const PARTS = 8, HDR = 1252;
+let reel = null;
+const loadReel = () => {
+  if (!reel) reel = Promise.all(range(PARTS).map(i => fetch(`reel-${i}.mp4`).then(r => {
+      if (!r.ok) throw new Error(r.status);
+      return r.arrayBuffer();
+    })))
+    .then(bufs => { rv.src = URL.createObjectURL(new Blob(bufs.map((b, i) => i ? b.slice(HDR) : b), {type: "video/mp4"})); })
+    .catch(() => { reel = null; rb.textContent = "Couldn't load the reel. Try again"; });
+  return reel;
+};
+const near = new IntersectionObserver(es => { if (es[0].isIntersecting) { loadReel(); near.disconnect(); } }, {rootMargin: "600px"});
+near.observe(rv);
+rv.addEventListener("play", () => { if (!rv.src) loadReel().then(() => rv.play().catch(() => {})); });
+rb.addEventListener("click", async () => {
+  rv.scrollIntoView({behavior: still.matches ? "auto" : "smooth", block: "center"});
+  const label = rb.innerHTML;
+  if (!rv.src) rb.textContent = "Loading…";
+  await loadReel();
+  if (rv.src) { rb.innerHTML = label; rv.muted = false; rv.play().catch(() => {}); }
+});
+
+const cp = document.getElementById("copy");
+cp.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText("basant.ayman.work@gmail.com"); cp.textContent = "Copied!"; }
+  catch (e) { cp.textContent = "basant.ayman.work@gmail.com"; }
+  setTimeout(() => { cp.textContent = "Copy email"; }, 2200);
+});
+
+/* lanyard: idle sway + drag with spring */
+const lan = document.getElementById("lan"), card = document.getElementById("card"), cover = document.getElementById("top");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+let a = 0, v = 0, drag = false, last = 0, prev = 0, seen = true;
+const tick = t => {
+  if (!drag) {
+    const target = still.matches ? 0 : Math.sin(t / 1300) * 1.6;
+    v += (target - a) * .018;
+    v *= .975;
+    a += v;
+  }
+  lan.style.transform = `rotate(${a}deg)`;
+  if (seen) requestAnimationFrame(tick);
+};
+const vis = new IntersectionObserver(es => {
+  const was = seen;
+  seen = es[0].isIntersecting;
+  if (seen && !was) requestAnimationFrame(tick);
+});
+vis.observe(cover);
+const angle = e => {
+  const r = cover.getBoundingClientRect();
+  const dx = e.clientX - (r.left + r.width / 2), dy = Math.max(40, e.clientY - r.top);
+  return Math.max(-65, Math.min(65, -Math.atan2(dx, dy) * 180 / Math.PI));
+};
+card.addEventListener("pointerdown", e => {
+  drag = true; card.setPointerCapture(e.pointerId);
+  last = prev = angle(e);
+});
+card.addEventListener("pointermove", e => {
+  if (!drag) return;
+  prev = last; last = angle(e); a = last;
+});
+const drop = () => { if (drag) { drag = false; v = (last - prev) * .9; } };
+card.addEventListener("pointerup", drop);
+card.addEventListener("pointercancel", drop);
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
