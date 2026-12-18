@@ -108,6 +108,10 @@ nav ul a:hover,nav ul a:focus-visible{background:rgba(255,255,255,.6);outline:no
 .rt b{display:block;font:900 clamp(64px,11vw,150px)/.9 var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;color:var(--cream)}
 .rt i{display:block;font:clamp(34px,5vw,60px)/1 var(--script);color:var(--blue);font-style:normal;margin:4px 0 16px}
 .rt p{margin:0 0 22px;max-width:40ch;color:#c4d2df;font-size:17px}
+.phone{position:relative}
+.snd{position:absolute;top:30px;left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--cream);color:var(--ink);font:700 15px/1 "DM Sans",sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.snd[hidden]{display:none}
+.snd svg{width:20px;height:20px;flex:none}
 @media(max-width:700px){.rl{grid-template-columns:1fr;justify-items:center;text-align:center}.phone{rotate:0deg}}
 
 /* project */
@@ -274,7 +278,7 @@ footer.fade{background:linear-gradient(color-mix(in oklab,var(--up) 50%,var(--ow
   <div class="sh fade"><small>Motion</small><h2>Showreel<em>in motion</em></h2><small>2026</small></div>
   <div class="reel band fade">
     <div class="rl">
-      <div class="phone"><video id="reelv" poster="reel-poster.jpg" controls playsinline preload="none"></video></div>
+      <div class="phone"><video id="reelv" poster="reel-poster.jpg" controls playsinline preload="none"></video><button class="snd" id="reelsnd" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/></svg>Tap for sound</button></div>
       <div class="rt">
         <b>REEL</b><i>hi, I'm Sant!</i>
         <p>Forty seconds on who I am and what I do in UI/UX. Turn the sound on.</p>
@@ -485,20 +489,62 @@ document.body.addEventListener("click", e => {
   }
 });
 
-/* reel: stored as small mp4 parts that share one header; join them into one file */
+/* reel: fragmented mp4 stored as parts that share one header. It plays while it downloads
+   (MediaSource); browsers without that get the parts joined into one file first. */
 const rv = document.getElementById("reelv"), rb = document.getElementById("reelplay");
-const PARTS = 8, HDR = 1252;
-let reel = null;
-const loadReel = () => {
-  if (!reel) reel = Promise.all(range(PARTS).map(i => fetch(`reel-${i}.mp4`).then(r => {
-      if (!r.ok) throw new Error(r.status);
-      return r.arrayBuffer();
-    })))
-    .then(bufs => { rv.src = URL.createObjectURL(new Blob(bufs.map((b, i) => i ? b.slice(HDR) : b), {type: "video/mp4"})); })
-    .catch(() => { reel = null; rb.textContent = "Couldn't load the reel. Try again"; });
-  return reel;
+const PARTS = 8, HDR = 1252, MIME = 'video/mp4; codecs="avc1.424029,mp4a.40.2"';
+let reel = null, whole = null;
+const part = i => fetch(`reel-${i}.mp4`).then(r => { if (!r.ok) throw new Error(r.status); return r; });
+const useFile = (chunks, at = 0, go = false) => {
+  rv.src = URL.createObjectURL(new Blob(chunks, {type: "video/mp4"}));
+  if (at) rv.currentTime = at;
+  if (go) rv.play().catch(() => {});
 };
-const near = new IntersectionObserver(es => { if (es[0].isIntersecting) { loadReel(); near.disconnect(); } }, {rootMargin: "600px"});
+const joinReel = async () => {
+  const at = rv.currentTime, go = !rv.paused;
+  try {
+    const bufs = await Promise.all(range(PARTS).map(i => part(i).then(r => r.arrayBuffer())));
+    useFile(bufs.map((b, i) => i ? b.slice(HDR) : b), at, go);
+  } catch (e) { reel = null; rv.removeAttribute("src"); rv.load(); rb.textContent = "Couldn't load the reel. Try again"; }
+};
+const feed = async ms => {
+  const sb = ms.addSourceBuffer(MIME), got = [];
+  const add = d => new Promise((ok, no) => { sb.onupdateend = ok; sb.onerror = no; sb.appendBuffer(d); });
+  let next = part(0);
+  for (let i = 0; i < PARTS; i++) {
+    const rd = (await next).body.getReader();
+    if (i + 1 < PARTS) { next = part(i + 1); next.catch(() => {}); }
+    let skip = i ? HDR : 0;
+    for (;;) {
+      const {done, value} = await rd.read();
+      if (done) break;
+      const d = value.subarray(Math.min(skip, value.length));
+      skip -= value.length - d.length;
+      if (d.length) { got.push(d); await add(d); }
+    }
+  }
+  ms.endOfStream();
+  whole = got;
+};
+const loadReel = () => {
+  if (reel) return reel;
+  const MS = window.ManagedMediaSource || window.MediaSource;
+  if (!MS || !MS.isTypeSupported(MIME)) return reel = joinReel();
+  const ms = new MS();
+  if (window.ManagedMediaSource) rv.disableRemotePlayback = true;
+  ms.addEventListener("sourceopen", () => feed(ms).catch(joinReel), {once: true});
+  rv.preload = "auto";
+  rv.src = URL.createObjectURL(ms);
+  return reel = Promise.resolve();
+};
+/* a browser may drop already-played data to save memory: replay from the finished download */
+rv.addEventListener("seeking", () => {
+  if (!whole) return;
+  const t = rv.currentTime, b = rv.buffered;
+  for (let i = 0; i < b.length; i++) if (t >= b.start(i) - .2 && t <= b.end(i) + .2) return;
+  const w = whole; whole = null; useFile(w, t, !rv.paused);
+});
+const near = new IntersectionObserver(es => { if (es[0].isIntersecting) { loadReel(); near.disconnect(); } }, {rootMargin: "1200px"});
 near.observe(rv);
 rv.addEventListener("play", () => { if (!rv.src) loadReel().then(() => rv.play().catch(() => {})); });
 rb.addEventListener("click", async () => {
@@ -506,8 +552,37 @@ rb.addEventListener("click", async () => {
   const label = rb.innerHTML;
   if (!rv.src) rb.textContent = "Loading…";
   await loadReel();
-  if (rv.src) { rb.innerHTML = label; rv.muted = false; rv.play().catch(() => {}); }
+  if (rv.src) { rb.innerHTML = label; soundOn(); }
 });
+
+/* reel autoplay: starts (muted, as browsers require) when it comes into view, pauses when it leaves */
+const rs = document.getElementById("reelsnd");
+let inView = false, heard = false, stopped = false, autoPause = false;
+const syncSnd = () => { rs.hidden = !(rv.muted && !rv.paused); };
+const soundOn = () => {
+  if (!heard) rv.currentTime = 0;
+  heard = true; stopped = false; rv.muted = false;
+  rv.play().catch(() => {});
+};
+const autoPlay = async () => {
+  await loadReel();
+  if (!inView || stopped || document.hidden || !rv.src || !rv.paused) return;
+  if (!heard) rv.muted = true;
+  try { await rv.play(); }
+  catch (e) { if (e.name === "NotAllowedError" && !rv.muted && inView) { rv.muted = true; rv.play().catch(() => {}); } }
+};
+const autoStop = () => { if (!rv.paused) { autoPause = true; rv.pause(); } };
+const full = () => document.fullscreenElement === rv || rv.webkitDisplayingFullscreen;
+new IntersectionObserver(es => {
+  const r = es[es.length - 1].intersectionRatio;
+  if (r >= .5 && !inView) { inView = true; if (!still.matches) autoPlay(); }
+  else if (r < .4 && inView && !full()) { inView = false; autoStop(); }
+}, {threshold: [0, .2, .4, .5, .6]}).observe(rv);
+document.addEventListener("visibilitychange", () => { if (document.hidden) autoStop(); else if (inView && !still.matches) autoPlay(); });
+rv.addEventListener("pause", () => { if (!autoPause && !rv.ended) stopped = true; autoPause = false; syncSnd(); });
+rv.addEventListener("play", () => { stopped = false; syncSnd(); });
+rv.addEventListener("volumechange", () => { if (!rv.muted) heard = true; syncSnd(); });
+rs.addEventListener("click", soundOn);
 
 const cp = document.getElementById("copy");
 cp.addEventListener("click", async () => {
