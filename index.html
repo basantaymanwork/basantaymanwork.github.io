@@ -192,6 +192,7 @@ dialog::backdrop{background:rgba(8,13,20,.9)}
 .thanks.fade::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(58,39,23,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(58,39,23,.09) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(transparent,#000 var(--f),#000 calc(100% - var(--f)),transparent);mask-image:linear-gradient(transparent,#000 var(--f),#000 calc(100% - var(--f)),transparent);pointer-events:none}
 .thanks{position:relative;overflow:clip}.thanks>*{position:relative}
 footer.fade{background:linear-gradient(color-mix(in oklab,var(--up) 50%,var(--own)),color-mix(in oklab,var(--up) 18%,var(--own)) calc(var(--f)*.5),var(--own) var(--f));padding-top:calc(var(--f) + 8px)}
+.about.fade{background:linear-gradient(var(--up),color-mix(in oklab,var(--up) 50%,var(--own)) calc(var(--f)*.5),color-mix(in oklab,var(--up) 14%,var(--own)) calc(var(--f)*.82),var(--own) calc(var(--f)*1.15),var(--own) calc(100% - var(--f)),color-mix(in oklab,var(--down) 18%,var(--own)) calc(100% - var(--f)*.5),color-mix(in oklab,var(--down) 50%,var(--own)))}
 .marq{background:#7098c2;color:var(--ink);border:0}
 .marq span::after{color:var(--cream)}
 .facts div{background:color-mix(in srgb,currentColor 9%,transparent)}
@@ -261,7 +262,7 @@ footer.fade{background:linear-gradient(color-mix(in oklab,var(--up) 50%,var(--ow
       <span class="avail">Available for freelance work</span>
     </div>
     <div class="svc">
-      <a href="#work"><span class="n">4</span><div><strong>UI/UX design</strong><span>App and landing-page case studies</span></div><span class="ar">&rarr;</span></a>
+      <a href="#work"><span class="n">5</span><div><strong>UI/UX design</strong><span>App, website and landing-page projects</span></div><span class="ar">&rarr;</span></a>
       <a href="#branding"><span class="n">2</span><div><strong>Branding</strong><span>A luxury perfume and an Asian kitchen</span></div><span class="ar">&rarr;</span></a>
       <a href="#social"><span class="n">3</span><div><strong>Social media design</strong><span>Campaigns for food and fashion brands</span></div><span class="ar">&rarr;</span></a>
       <a href="#reel"><span class="n">40s</span><div><strong>Showreel</strong><span>Meet me in motion</span></div><span class="ar">&rarr;</span></a>
@@ -344,7 +345,11 @@ const projects = [
     text:"A gym landing page focused on one job: booking a free session. Includes a women's band, plans, coaches, schedule tabs, reviews, FAQ and a booking form with default, error and success states.",
     tags:["Landing page","UX flow","Forms & states","Design system","Responsive"],
     imgs:range(15,[7]), c:{pb:"#0e0d0f",pi:"#f6f2f4",pa:"#f3a6c4",pk:"#0e0d0f"},
-    url:"https://www.behance.net/gallery/259375795/FORGE-Gym-Landing-Page-UIUX-Concept" }
+    url:"https://www.behance.net/gallery/259375795/FORGE-Gym-Landing-Page-UIUX-Concept" },
+  { id:"mandab", name:"Bab Al Mandab", kind:"Restaurant website · Concept", tl:"From Yemen to your table.",
+    text:"A website concept for a Yemeni and Gulf restaurant, built from its printed menu. Guests can browse by category, search for a dish, pick a portion size and fill an order cart, in Arabic or English, on desktop and mobile.",
+    tags:["Website design","Arabic & English","Menu & search","Order cart","Responsive"],
+    imgs:range(9), c:{pb:"#0b2c2d",pi:"#fbf7f0",pa:"#d8c091",pk:"#0b2c2d"} }
 ];
 
 const camps = [
@@ -398,7 +403,7 @@ document.getElementById("projects").innerHTML = projects.map((p, k) => `
         <ul class="tags">${p.tags.map(t => `<li>${t}</li>`).join("")}</ul>
         <div class="btns">
           <button class="btn on" type="button" data-p="${k}" data-i="0">View case study</button>
-          <a class="btn" href="${p.url}" target="_blank" rel="noopener">On Behance &nearr;</a>
+          ${p.url ? `<a class="btn" href="${p.url}" target="_blank" rel="noopener">On Behance &nearr;</a>` : ""}
         </div>
       </div>
       <button class="shot" type="button" data-p="${k}" data-i="0" aria-label="Open ${p.name} case study"><img src="${src(p, 0)}" alt="${p.name} cover" ${k ? 'loading="lazy"' : ""}></button>
