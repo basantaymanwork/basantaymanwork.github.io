@@ -182,6 +182,40 @@ dialog::backdrop{background:rgba(8,13,20,.9)}
 .vb{padding:12px max(3vw,12px) 40px}
 .vb img{width:100%;max-width:1200px;margin:auto;border-radius:10px}
 
+/* blended sections: each edge meets its neighbour at the midpoint of both colours */
+.fade{--f:clamp(90px,12vw,190px);background:linear-gradient(color-mix(in oklab,var(--up) 50%,var(--own)),color-mix(in oklab,var(--up) 18%,var(--own)) calc(var(--f)*.5),var(--own) var(--f),var(--own) calc(100% - var(--f)),color-mix(in oklab,var(--down) 18%,var(--own)) calc(100% - var(--f)*.5),color-mix(in oklab,var(--down) 50%,var(--own)))}
+.band.fade,.sh.fade,.thanks.fade{padding-block:calc(var(--f) + 12px)}
+.about{--own:#f4edd6}.sh{--own:#86acd3}.reel{--own:#0d151e}.proj,.camp{--own:var(--pb)}.thanks{--own:#f4edd6}footer{--own:#14202c}
+.sh.fade{min-height:0}.sh h2,.sh small{z-index:1}
+.sh::before,.sh::after{filter:blur(16px)}
+.sh::before{top:34%}.sh::after{bottom:32%}
+.thanks.fade::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(58,39,23,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(58,39,23,.09) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(transparent,#000 var(--f),#000 calc(100% - var(--f)),transparent);mask-image:linear-gradient(transparent,#000 var(--f),#000 calc(100% - var(--f)),transparent);pointer-events:none}
+.thanks{position:relative;overflow:clip}.thanks>*{position:relative}
+footer.fade{background:linear-gradient(color-mix(in oklab,var(--up) 50%,var(--own)),color-mix(in oklab,var(--up) 18%,var(--own)) calc(var(--f)*.5),var(--own) var(--f));padding-top:calc(var(--f) + 8px)}
+.marq{background:#7098c2;color:var(--ink);border:0}
+.marq span::after{color:var(--cream)}
+.facts div{background:color-mix(in srgb,currentColor 9%,transparent)}
+.bk{display:block;transform:scaleX(-1)}
+
+/* phones and small tablets */
+@media(max-width:820px){
+  .about .wrap{grid-template-columns:minmax(0,1fr);gap:32px}
+  .strip button{width:min(78vw,340px)}
+}
+@media(max-width:720px){
+  .cover{height:auto;min-height:calc(100svh - 72px);display:flex;flex-direction:column;justify-content:flex-end;gap:18px;padding:424px 0 22px}
+  .words,.roles{position:relative;inset:auto}
+  .big{font-size:min(15.6vw,110px)}
+  .sig{font-size:min(13vw,92px);margin-top:0}
+  .strap{height:104px;width:42px}
+  .card{width:222px;padding:30px 12px 16px}
+  .face{width:84px}
+  .card b{font-size:25px}.card i{font-size:27px}
+  .card small{font-size:12px;white-space:nowrap}
+  .svc a{padding:16px 18px;gap:14px}
+  .ty b{font-size:min(19vw,120px)}.ty i{font-size:min(16vw,100px)}
+}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marq div{animation:none}.svc a,.links a,.shot{transition:none}}
 </style>
 </head>
@@ -207,7 +241,7 @@ dialog::backdrop{background:rgba(8,13,20,.9)}
     <div class="clasp"></div>
     <div class="ring"></div>
     <div class="hook"></div>
-    <div class="card" id="card" role="img" aria-label="ID card: Portfolio, Bassant Ayman, 2026"><img class="face" src="me.jpg" alt="" draggable="false"><b>PORTFOLIO</b><i>Bassant Ayman</i><small>UI/UX &amp; visual designer · 2026</small></div>
+    <div class="card" id="card" role="img" aria-label="ID card: Portfolio, Bassant Ayman, 2026"><img class="face" src="me-2.jpg" alt="" draggable="false"><b>PORTFOLIO</b><i>Bassant Ayman</i><small>UI/UX &amp; visual designer · 2026</small></div>
   </div>
   <span class="pull" aria-hidden="true">pull me</span>
   <ul class="roles"><li>Available for freelance</li><li>UI/UX design</li><li>Social media</li><li>Branding</li></ul>
@@ -218,10 +252,10 @@ dialog::backdrop{background:rgba(8,13,20,.9)}
   <span>UI/UX design</span><span>Social media design</span><span>Branding</span><span>Art direction</span><span>Case studies</span><span>Landing pages</span>
 </div></div>
 
-<section class="about band" id="about">
+<section class="about band fade" id="about">
   <div class="wrap">
     <div>
-      <figure class="pola"><img src="me.jpg" alt="Bassant Ayman" loading="lazy"><figcaption>that's me!</figcaption></figure>
+      <figure class="pola"><img src="me-2.jpg" alt="Bassant Ayman" loading="lazy"><figcaption>that's me!</figcaption></figure>
       <h2 class="hi">Hi, I'm <em>Bassant</em>.<br>Designer from Egypt.</h2>
       <p>I design apps and landing pages that are clear to use, social media campaigns that stop the scroll, and brand looks with real personality. Every project starts with the people it's for, then gets its own colour, type and mood.</p>
       <span class="avail">Available for freelance work</span>
@@ -236,8 +270,8 @@ dialog::backdrop{background:rgba(8,13,20,.9)}
 </section>
 
 <section id="reel">
-  <div class="sh"><small>Motion</small><h2>Showreel<em>in motion</em></h2><small>2026</small></div>
-  <div class="reel band">
+  <div class="sh fade"><small>Motion</small><h2>Showreel<em>in motion</em></h2><small>2026</small></div>
+  <div class="reel band fade">
     <div class="rl">
       <div class="phone"><video id="reelv" poster="reel-poster.jpg" controls playsinline preload="none"></video></div>
       <div class="rt">
@@ -250,21 +284,21 @@ dialog::backdrop{background:rgba(8,13,20,.9)}
 </section>
 
 <section id="work">
-  <div class="sh"><small>Case studies</small><h2>UI/UX<em>design</em></h2><small>2026</small></div>
+  <div class="sh fade"><small>Case studies</small><h2>UI/UX<em>design</em></h2><small>2026</small></div>
   <div id="projects"></div>
 </section>
 
 <section id="branding">
-  <div class="sh"><small>Identity</small><h2>Branding<em>&amp; art direction</em></h2><small>2026</small></div>
+  <div class="sh fade"><small>Identity</small><h2>Branding<em>&amp; art direction</em></h2><small>2026</small></div>
   <div id="brands"></div>
 </section>
 
 <section id="social">
-  <div class="sh"><small>Campaigns</small><h2>Social<em>media design</em></h2><small>2026</small></div>
+  <div class="sh fade"><small>Campaigns</small><h2>Social<em>media design</em></h2><small>2026</small></div>
   <div id="camps"></div>
 </section>
 
-<section class="thanks" id="contact">
+<section class="thanks fade" id="contact">
   <h2 class="ty"><b>THANK</b><i>You</i></h2>
   <div class="contact">
     <p>Got a project in mind? Let's make something people remember.</p>
@@ -278,7 +312,7 @@ dialog::backdrop{background:rgba(8,13,20,.9)}
   </div>
 </section>
 
-<footer>© 2026 Bassant Ayman · UI/UX &amp; visual designer</footer>
+<footer class="fade">© 2026 Bassant Ayman · UI/UX &amp; visual designer</footer>
 
 <dialog id="view" aria-label="Project viewer">
   <div class="vt"><div><b id="vtit"></b><span id="vcount"></span></div><div><button id="vprev" aria-label="Previous">&larr;</button><button id="vnext" aria-label="Next">&rarr;</button><button id="vclose" aria-label="Close">&times;</button></div></div>
@@ -354,7 +388,7 @@ const vars = c => `--pb:${c.pb};--pi:${c.pi};--pa:${c.pa};--pk:${c.pk}`;
 const src = (p, i) => `${p.id}-${pad(i)}.webp`;
 
 document.getElementById("projects").innerHTML = projects.map((p, k) => `
-  <article class="proj band" style="${vars(p.c)}" id="p-${p.id}">
+  <article class="proj band fade" style="${vars(p.c)}" id="p-${p.id}">
     <div class="wrap">
       <div>
         <span class="kind">${p.kind}</span>
@@ -368,14 +402,14 @@ document.getElementById("projects").innerHTML = projects.map((p, k) => `
         </div>
       </div>
       <button class="shot" type="button" data-p="${k}" data-i="0" aria-label="Open ${p.name} case study"><img src="${src(p, 0)}" alt="${p.name} cover" ${k ? 'loading="lazy"' : ""}></button>
-      <div class="sl"><b>Inside the case study · ${p.imgs.length} slides</b><div><button type="button" data-s="-1" aria-label="Scroll back">&larr;</button><button type="button" data-s="1" aria-label="Scroll forward">&rarr;</button></div></div>
+      <div class="sl"><b>Inside the case study · ${p.imgs.length} slides</b><div><button type="button" data-s="-1" aria-label="Scroll back"><span class="bk">&rarr;</span></button><button type="button" data-s="1" aria-label="Scroll forward">&rarr;</button></div></div>
       <div class="strip">${p.imgs.map((n, j) => `<button type="button" data-p="${k}" data-i="${j}" aria-label="${p.name} slide ${j + 1}"><img src="${src(p, n)}" alt="" loading="lazy"></button>`).join("")}</div>
     </div>
   </article>`).join("");
 
 const items = [...camps, ...brands];
 const campHTML = (c, k) => { const g = items.indexOf(c); return `
-  <article class="camp band${k % 2 ? " flip" : ""}" style="${vars(c.c)}" id="s-${c.id}">
+  <article class="camp band fade${k % 2 ? " flip" : ""}" style="${vars(c.c)}" id="s-${c.id}">
     <div class="wrap">
       <button class="shot" type="button" data-c="${g}" aria-label="Open ${c.name}"><img src="${c.img}" alt="${c.name} designs" loading="lazy"></button>
       <div>
@@ -391,6 +425,22 @@ const campHTML = (c, k) => { const g = items.indexOf(c); return `
   </article>`; };
 document.getElementById("camps").innerHTML = camps.map(campHTML).join("");
 document.getElementById("brands").innerHTML = brands.map(campHTML).join("");
+
+/* blend every block into the colour of its neighbours */
+const blocks = [...document.querySelectorAll(".fade")];
+const own = blocks.map(b => getComputedStyle(b).getPropertyValue("--own").trim());
+blocks.forEach((b, i) => {
+  b.style.setProperty("--up", i ? own[i - 1] : "#7098c2");
+  b.style.setProperty("--down", own[i + 1] || own[i]);
+});
+
+/* load the first slides of a strip just before it is reached, so none shows up blank */
+const early = new IntersectionObserver(es => es.forEach(x => {
+  if (!x.isIntersecting) return;
+  early.unobserve(x.target);
+  [...x.target.querySelectorAll("img")].slice(0, 4).forEach(im => { im.loading = "eager"; });
+}), {rootMargin: "900px"});
+document.querySelectorAll(".strip").forEach(s => early.observe(s));
 
 /* viewer */
 const dlg = document.getElementById("view"), vimg = document.getElementById("vimg"),
