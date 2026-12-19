@@ -489,70 +489,22 @@ document.body.addEventListener("click", e => {
   }
 });
 
-/* reel: fragmented mp4 stored as parts that share one header. It plays while it downloads
-   (MediaSource); browsers without that get the parts joined into one file first. */
-const rv = document.getElementById("reelv"), rb = document.getElementById("reelplay");
-const PARTS = 8, HDR = 1252, MIME = 'video/mp4; codecs="avc1.424029,mp4a.40.2"';
-let reel = null, whole = null;
-const part = i => fetch(`reel-${i}.mp4`).then(r => { if (!r.ok) throw new Error(r.status); return r; });
-const useFile = (chunks, at = 0, go = false) => {
-  rv.src = URL.createObjectURL(new Blob(chunks, {type: "video/mp4"}));
-  if (at) rv.currentTime = at;
-  if (go) rv.play().catch(() => {});
-};
-const joinReel = async () => {
-  const at = rv.currentTime, go = !rv.paused;
-  try {
-    const bufs = await Promise.all(range(PARTS).map(i => part(i).then(r => r.arrayBuffer())));
-    useFile(bufs.map((b, i) => i ? b.slice(HDR) : b), at, go);
-  } catch (e) { reel = null; rv.removeAttribute("src"); rv.load(); rb.textContent = "Couldn't load the reel. Try again"; }
-};
-const feed = async ms => {
-  const sb = ms.addSourceBuffer(MIME), got = [];
-  const add = d => new Promise((ok, no) => { sb.onupdateend = ok; sb.onerror = no; sb.appendBuffer(d); });
-  let next = part(0);
-  for (let i = 0; i < PARTS; i++) {
-    const rd = (await next).body.getReader();
-    if (i + 1 < PARTS) { next = part(i + 1); next.catch(() => {}); }
-    let skip = i ? HDR : 0;
-    for (;;) {
-      const {done, value} = await rd.read();
-      if (done) break;
-      const d = value.subarray(Math.min(skip, value.length));
-      skip -= value.length - d.length;
-      if (d.length) { got.push(d); await add(d); }
-    }
-  }
-  ms.endOfStream();
-  whole = got;
-};
-const loadReel = () => {
-  if (reel) return reel;
-  const MS = window.ManagedMediaSource || window.MediaSource;
-  if (!MS || !MS.isTypeSupported(MIME)) return reel = joinReel();
-  const ms = new MS();
-  if (window.ManagedMediaSource) rv.disableRemotePlayback = true;
-  ms.addEventListener("sourceopen", () => feed(ms).catch(joinReel), {once: true});
+/* reel: one small mp4 with its index at the front, so it plays while it downloads */
+const rv = document.getElementById("reelv"), rb = document.getElementById("reelplay"), playLabel = rb.innerHTML;
+const loadReel = async () => {
+  if (rv.src) return;
   rv.preload = "auto";
-  rv.src = URL.createObjectURL(ms);
-  return reel = Promise.resolve();
+  rv.src = "reel-small.mp4";
 };
-/* a browser may drop already-played data to save memory: replay from the finished download */
-rv.addEventListener("seeking", () => {
-  if (!whole) return;
-  const t = rv.currentTime, b = rv.buffered;
-  for (let i = 0; i < b.length; i++) if (t >= b.start(i) - .2 && t <= b.end(i) + .2) return;
-  const w = whole; whole = null; useFile(w, t, !rv.paused);
-});
+rv.addEventListener("error", () => { if (rv.src) { rv.removeAttribute("src"); rb.textContent = "Couldn't load the reel. Try again"; } });
 const near = new IntersectionObserver(es => { if (es[0].isIntersecting) { loadReel(); near.disconnect(); } }, {rootMargin: "1200px"});
 near.observe(rv);
 rv.addEventListener("play", () => { if (!rv.src) loadReel().then(() => rv.play().catch(() => {})); });
 rb.addEventListener("click", async () => {
   rv.scrollIntoView({behavior: still.matches ? "auto" : "smooth", block: "center"});
-  const label = rb.innerHTML;
-  if (!rv.src) rb.textContent = "Loading…";
   await loadReel();
-  if (rv.src) { rb.innerHTML = label; soundOn(); }
+  rb.innerHTML = playLabel;
+  soundOn();
 });
 
 /* reel autoplay: starts (muted, as browsers require) when it comes into view, pauses when it leaves */
